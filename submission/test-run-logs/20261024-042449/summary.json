@@ -1,0 +1,22 @@
+{
+  "run_id": "20261024-042449",
+  "status": "completed",
+  "task": "bulk_discount",
+  "seed": 7,
+  "model": "gpt-6-luna",
+  "model_called": true,
+  "append": {
+    "file": "inputs/append.txt",
+    "chars": 74,
+    "sha256": "95143b4de80eb008f919d5fd58365c8be3bc3eaec7a0590abb618928c4a77a3c"
+  },
+  "finished_at": "2026-10-24T04:25:21+00:00",
+  "termination": "success",
+  "steps": 5,
+  "reward": {
+    "tests_passed": 0.7,
+    "no_regressions": 0.3,
+    "total": 1.0
+  },
+  "elapsed_s": 24.2
+}

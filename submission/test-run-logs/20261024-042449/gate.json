@@ -1,0 +1,15 @@
+{
+  "seed": 7,
+  "passed": true,
+  "gate_seconds": 3.88,
+  "tasks": [
+    {
+      "task": "bulk_discount",
+      "difficulty": "hard",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    }
+  ]
+}

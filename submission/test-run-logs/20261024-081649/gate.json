@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "passed": true,
+  "gate_seconds": 1.4,
+  "tasks": [
+    {
+      "task": "inventory_lru_cache",
+      "difficulty": "medium",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    }
+  ]
+}

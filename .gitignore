@@ -6,3 +6,13 @@ inputs/*
 !inputs/.gitkeep
 __pycache__/
 *.pyc
+
+# Local secrets and environment overrides
+.env.*
+!.env.example
+
+# Submission/build artifacts that should never be committed
+*.key
+*.pem
+*.p12
+*.pfx

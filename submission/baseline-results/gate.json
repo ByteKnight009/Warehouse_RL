@@ -1,0 +1,71 @@
+{
+  "seed": 42,
+  "passed": true,
+  "gate_seconds": 19.05,
+  "tasks": [
+    {
+      "task": "warehouse_allocation",
+      "difficulty": "easy",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "dock_scheduler",
+      "difficulty": "medium",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "inventory_lru_cache",
+      "difficulty": "medium",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "bulk_discount",
+      "difficulty": "hard",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "route_optimizer",
+      "difficulty": "easy",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "manifest_reconciliation",
+      "difficulty": "medium",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "restock_planner",
+      "difficulty": "hard",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    },
+    {
+      "task": "dispatch_window",
+      "difficulty": "hard",
+      "oracle": 1.0,
+      "noop": 0.0,
+      "oracle_ok": true,
+      "noop_ok": true
+    }
+  ]
+}

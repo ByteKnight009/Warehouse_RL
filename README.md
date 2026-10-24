@@ -1,10 +1,10 @@
-# RL Environment Template
+# RL Environment Template — Warehouse Dispatch Challenge
 
-A small, working example of the run contract for the hackathon. It has five tiny coding tasks, a verifier, a reference-solution check, a no-op check, and a model loop that talks to any model through an OpenAI-compatible endpoint.
+A model-agnostic warehouse-operations environment for the hackathon. It has eight tasks across easy, medium, and hard difficulty, including a multi-file dispatch task, a verifier, reference-solution and no-op gates, and a model loop that talks to any model through an OpenAI-compatible endpoint.
 
 **Your environment must follow the same contract.** Judges will clone your repo's `main` branch, add a model and key, run **one command**, and watch what happens. Use this repo as a starting point for the layout, the harness and the logging.
 
-> This is a minimal starting point that shows the contract. It is not a hardened environment: strengthening your own isolation, verifier and error handling is part of the challenge.
+> This repo keeps the organiser contract but adds a deeper warehouse task set, seeded variants, multi-file tasks, and explicit sandbox hardening. Treat the isolation layer as defence-in-depth and continue probing it before submission.
 
 
 
@@ -18,7 +18,30 @@ cp .env.example .env          # 1. create your config
 docker compose up --build --abort-on-container-exit --exit-code-from harness   # 2. run everything
 ```
 
-With the default `MODEL=mock/solver` it runs offline with no API key, so you can see the whole flow first.
+With the default `MODEL=mock/solver` it runs offline with no API key, so you can see the whole flow first. The live harness first runs the selected task's oracle and no-op gates; the model is called only if both gates pass.
+
+The demo task for Run A is `warehouse_allocation`, matching `DEMO_TASK` in `harness/tasks.py`. Run B can select any task from the table below, so the environment is intentionally not tuned around one fixed repair pattern.
+
+## Environment design
+
+The world is a small warehouse codebase. Each episode starts from a seeded, reproducible repository state and asks the agent to repair one operational rule:
+
+| Task | Difficulty | What it tests |
+| --- | --- | --- |
+| `warehouse_allocation` | easy | precedence and business rules |
+| `dock_scheduler` | medium | sorting and interval merging |
+| `inventory_lru_cache` | medium | mutable state and recency |
+| `bulk_discount` | hard | seeded thresholds and numeric precision |
+| `route_optimizer` | easy | parsing and validation |
+| `manifest_reconciliation` | medium | counting, set differences, and deterministic output |
+| `restock_planner` | hard | generated constants, rounding, and boundary conditions |
+| `dispatch_window` | hard | multi-file imports, filtering, and priority scheduling |
+
+The verifier is programmatic only. Target checks earn 70% of the reward; regression checks earn the remaining 30% but are multiplied by target progress, so doing nothing cannot earn regression credit.
+
+## Isolation notes
+
+The agent workspace runs in a separate, non-root container on an internal Docker network. The harness control API requires an in-memory per-run token, and `run_python` is restricted to project imports plus a small standard-library allow-list. Filesystem, process, socket, and control-plane escape attempts are rejected and logged as tool errors.
 
 ## Calling the model
 
@@ -174,9 +197,9 @@ docker builder prune -af && time docker compose build --no-cache
 
 ## Make it your own
 
-1. Replace the tasks in `harness/tasks.py`. A task builds from a seed and provides the starting files, hidden checks and a **reference solution**. `bulk_discount` shows how a seed can generate a different variant each time.
+1. Extend the tasks in `harness/tasks.py`. A task builds from a seed and provides the starting files, hidden checks and a **reference solution**. `bulk_discount` and `restock_planner` show how a seed can generate a different variant each time.
 2. Keep both baselines honest. The reference solution must score at least 0.95 and the no-op agent at most 0.05 on **every** task. The run stops before the model is called if either check fails, which is how a leaky verifier gets caught early. (While building this template, the no-op check flagged one of its own tasks that paid out for doing nothing.)
-3. Change the tools in `harness/tools.py` and `sandbox/server.py`, and the scoring in `harness/env.py::Env.score`.
+3. Change the tools in `harness/tools.py` and `sandbox/server.py`, and the scoring in `harness/env.py::Env.score`. Keep any new imports in the sandbox policy explicit.
 4. Run `MODE=baselines` and keep `logs/<run-id>/gate.json`; it goes in your submission zip as your baseline results.
 5. Run the model a few times, and keep the logs from at least 3 runs for your zip. `MODE=all` is a quick way to see that every task holds up, since judges may pick any of them for Run B.
 
@@ -191,4 +214,3 @@ Judges run everything from a clone of your repo's `main` branch, so what matters
 - Your GPT-Luna key is for testing your environment only. It can't be used for anything else.
 - Never commit API keys. `.env` is ignored by git.
 - If your environment needs an LLM of its own, you must bring your own setup for it.
-

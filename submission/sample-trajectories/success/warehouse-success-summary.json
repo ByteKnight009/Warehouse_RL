@@ -1,0 +1,22 @@
+{
+  "run_id": "20261024-075035",
+  "status": "completed",
+  "task": "warehouse_allocation",
+  "seed": 42,
+  "model": "gpt-6-luna",
+  "model_called": true,
+  "append": {
+    "file": "inputs/append-verification.txt",
+    "chars": 70,
+    "sha256": "91f0aad8f3473f92c0595bada2a284efeafe79a9d406738c94022d7eb3550e97"
+  },
+  "finished_at": "2026-10-24T07:52:00+00:00",
+  "termination": "success",
+  "steps": 5,
+  "reward": {
+    "tests_passed": 0.7,
+    "no_regressions": 0.3,
+    "total": 1.0
+  },
+  "elapsed_s": 80.0
+}

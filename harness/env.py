@@ -1,6 +1,7 @@
 """The environment: reset / step / score, backed by the sandbox service."""
 import hashlib
 import json
+import secrets
 
 import requests
 
@@ -15,9 +16,17 @@ class Env:
         self.tool_timeout = tool_timeout
         self.verify_timeout = verify_timeout
         self.task = None
+        # The sandbox accepts control-plane requests only with this in-memory
+        # token. It is never written to the workspace or passed to the agent.
+        self._session_token = secrets.token_urlsafe(32)
 
     def _post(self, path, payload, timeout):
-        response = requests.post(self.url + path, json=payload, timeout=timeout)
+        response = requests.post(
+            self.url + path,
+            json=payload,
+            headers={"X-Harness-Token": self._session_token},
+            timeout=timeout,
+        )
         response.raise_for_status()
         return response.json()
 
@@ -37,7 +46,13 @@ class Env:
         return result["output"], result["is_error"]
 
     def state_hash(self):
-        files = requests.get(self.url + "/state", timeout=self.tool_timeout).json()["files"]
+        response = requests.get(
+            self.url + "/state",
+            headers={"X-Harness-Token": self._session_token},
+            timeout=self.tool_timeout,
+        )
+        response.raise_for_status()
+        files = response.json()["files"]
         return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:8]
 
     # ---------------------------------------------------------------- score
